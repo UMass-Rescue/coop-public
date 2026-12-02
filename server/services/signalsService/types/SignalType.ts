@@ -28,6 +28,7 @@ export const BuiltInExternalSignalType = makeEnumLike([
   'TEXT_SIMILARITY_SCORE',
   'IMAGE_SIMILARITY_DOES_NOT_MATCH',
   'IMAGE_SIMILARITY_MATCH',
+  'IMAGE_CLIP_MATCH',
   'GEO_CONTAINED_WITHIN',
   'USER_STRIKE_VALUE',
   'USER_SCORE',
@@ -53,6 +54,7 @@ export const BuiltInThirdPartySignalType = makeEnumLike([
   'OPEN_AI_SEXUAL_TEXT_MODEL',
   'OPEN_AI_VIOLENCE_IMAGE_MODEL',
   'OPEN_AI_VIOLENCE_TEXT_MODEL',
+  'SENTINEL_RARE_CLASS_AFFINITY',
   'ZENTROPI_LABELER',
 ]);
 
@@ -115,12 +117,15 @@ export function integrationForSignalType(type: SignalType | string) {
     case 'OPEN_AI_VIOLENCE_TEXT_MODEL':
     case 'OPEN_AI_WHISPER_TRANSCRIPTION':
       return Integration.OPEN_AI;
+    case 'SENTINEL_RARE_CLASS_AFFINITY':
+      return Integration.SENTINEL;
     case 'ZENTROPI_LABELER':
       return Integration.ZENTROPI;
     case 'AGGREGATION':
     case 'CUSTOM':
     case 'GEO_CONTAINED_WITHIN':
     case 'GOOGLE_CLOUD_TRANSLATE_MODEL':
+    case 'IMAGE_CLIP_MATCH':
     case 'IMAGE_SIMILARITY_DOES_NOT_MATCH':
     case 'IMAGE_SIMILARITY_MATCH':
     case 'TEXT_MATCHING_CONTAINS_REGEX':

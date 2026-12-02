@@ -41,12 +41,15 @@ export function integrationForSignalType(type: string) {
     case 'OPEN_AI_VIOLENCE_TEXT_MODEL':
     case 'OPEN_AI_WHISPER_TRANSCRIPTION':
       return GQLIntegration.OpenAi;
+    case 'SENTINEL_RARE_CLASS_AFFINITY':
+      return GQLIntegration.Sentinel;
     case 'ZENTROPI_LABELER':
       return GQLIntegration.Zentropi;
     case 'AGGREGATION':
     case 'CUSTOM':
     case 'GEO_CONTAINED_WITHIN':
     case 'IMAGE_SIMILARITY_MATCH':
+    case 'IMAGE_CLIP_MATCH':
     case 'IMAGE_SIMILARITY_DOES_NOT_MATCH':
     case 'TEXT_MATCHING_CONTAINS_REGEX':
     case 'TEXT_MATCHING_CONTAINS_TEXT':
